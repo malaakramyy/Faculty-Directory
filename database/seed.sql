@@ -20,7 +20,6 @@ INSERT INTO departments (university_id, name) VALUES
 INSERT INTO faculty_members (department_id, first_name, last_name, academic_title, email, phone, office, biography) VALUES
 (1, 'Heba',    'Hamdy',   'Associate Professor', 'heba.hamdy@ecu.test',   '+20 100 000 0001', 'B-201', 'Teaches software engineering and requirements analysis.'),
 (1, 'Mariam',  'Nasr',    'Teaching Assistant',  'mariam.nasr@ecu.test',  '+20 100 000 0002', 'B-105', 'Assists in software engineering and databases labs.'),
-(1, 'Kholod',  'Elhmamsy','Teaching Assistant',  'kholod.e@ecu.test',     '+20 100 000 0003', 'B-106', 'Assists in programming and web development courses.'),
 (2, 'Samir',   'Fouad',   'Professor',           'samir.fouad@ecu.test',  '+20 100 000 0004', 'C-310', 'Researches information systems and data management.'),
 (3, 'Laila',   'Mansour', 'Professor',           'laila.mansour@cu.test', '+20 100 000 0005', 'A-12',  'Works on machine learning and data mining.'),
 (3, 'Karim',   'Adel',    'Lecturer',            'karim.adel@cu.test',    '+20 100 000 0006', 'A-14',  'Teaches algorithms and web development.'),
@@ -49,10 +48,10 @@ INSERT INTO professional_interests (name) VALUES
 ('Teaching Methods'), ('Open Source'), ('Data Visualization'), ('Cloud Computing'), ('Research Publishing');
 
 INSERT INTO faculty_course (faculty_id, course_id) VALUES
-(1,1),(2,2),(3,3),(4,4),(5,5),(6,6),(6,3),(7,7),(8,8),(8,2),(9,9),(9,1),(10,10);
+(1,1),(2,2),(3,4),(4,5),(5,6),(5,3),(6,7),(7,8),(7,2),(8,9),(8,1),(9,10);
 
 INSERT INTO faculty_expertise (faculty_id, expertise_id) VALUES
-(1,1),(2,2),(3,4),(4,2),(5,3),(6,4),(7,6),(8,5),(8,2),(9,1),(10,7);
+(1,1),(2,2),(3,2),(4,3),(5,4),(6,6),(7,5),(7,2),(8,1),(9,7);
 
 INSERT INTO faculty_interest (faculty_id, interest_id) VALUES
-(1,1),(1,5),(2,1),(3,2),(4,3),(5,3),(5,5),(6,2),(7,4),(8,4),(9,5),(10,5);
+(1,1),(1,5),(2,1),(3,3),(4,3),(4,5),(5,2),(6,4),(7,4),(8,5),(9,5);
