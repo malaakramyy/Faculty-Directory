@@ -64,4 +64,4 @@ docs/                    SRS, test cases, Q&A sheet, poster, UML diagrams, scree
 No pagination, no CSRF tokens, no login lock-out, default administrator password, Bootstrap loaded from a CDN. See section 16 of the SRS.
 
 ## Team (Group D4)
-Nour Ayman, Habiba Moustafa, Jana Emad, Jana Ezzat, Jana Wael, Malak Ramy, Rana Tamer, Rawan Mohamed, Retaj Mahmoud, Omar Ashraf.
+Nour Ayman, Habiba Mustafa, Jana Emad, Jana Ezzat, Jana Wael, Malak Ramy, Rana Tamer, Rawan Mohamed, Retaj Mahmoud, Omar Ashraf.
