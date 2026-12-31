@@ -1,0 +1,25 @@
+@startuml
+skinparam dpi 150
+skinparam shadowing false
+skinparam monochrome false
+skinparam sequenceMessageAlign center
+skinparam participant {
+  BackgroundColor #E8ECFA
+  BorderColor #3B4F9A
+}
+' Figure 8: SSD - Admin login and logout (UC-07, UC-08)
+actor Administrator
+participant ":Faculty Directory System" as S
+Administrator -> S : login(username, password)
+activate S
+alt credentials valid
+  S --> Administrator : dashboard
+else invalid
+  S --> Administrator : generic error "Invalid username or password"
+end
+deactivate S
+Administrator -> S : logout()
+activate S
+S --> Administrator : login page with logged-out message
+deactivate S
+@enduml

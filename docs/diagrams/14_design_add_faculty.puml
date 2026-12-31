@@ -1,0 +1,50 @@
+@startuml
+skinparam dpi 150
+skinparam maxMessageSize 140
+skinparam ParticipantPadding 10
+skinparam shadowing false
+skinparam monochrome false
+skinparam sequenceMessageAlign center
+skinparam participant {
+  BackgroundColor #E8ECFA
+  BorderColor #3B4F9A
+}
+' Figure 14: Design sequence - Add faculty member (UC-09)
+actor Administrator
+participant ":Router" as R
+participant ":FacultyController" as FC
+participant ":Validator" as V
+participant ":FacultyRepository" as FR
+participant ":DepartmentRepository" as DR
+database ":MySQL" as DB
+Administrator -> R : POST index.php?r=faculty/create
+activate R
+R -> FC : create()
+activate FC
+FC -> FC : requireAdmin() (Auth.check)
+FC -> V : clean() all fields
+FC -> V : required, email, phone, maxLength
+FC -> FR : emailExists(email)
+activate FR
+FR -> DB : SELECT COUNT(*) ... WHERE email = ?
+DB --> FR : count
+deactivate FR
+FC -> DR : find(departmentId)
+activate DR
+DR -> DB : SELECT ... WHERE department_id = ?
+DB --> DR : row or none
+deactivate DR
+alt any rule fails
+  FC --> Administrator : form re-displayed with errors
+else all rules pass
+  FC -> FR : create(data)
+  activate FR
+  FR -> DB : INSERT INTO faculty_members (prepared)
+  DB --> FR : new faculty_id
+  FR --> FC : id
+  deactivate FR
+  FC --> Administrator : redirect faculty/associations (success flash)
+end
+deactivate FC
+deactivate R
+@enduml

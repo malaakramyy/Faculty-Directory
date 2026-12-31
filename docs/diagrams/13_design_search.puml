@@ -1,0 +1,42 @@
+@startuml
+skinparam dpi 150
+skinparam maxMessageSize 140
+skinparam ParticipantPadding 10
+skinparam shadowing false
+skinparam monochrome false
+skinparam sequenceMessageAlign center
+skinparam participant {
+  BackgroundColor #E8ECFA
+  BorderColor #3B4F9A
+}
+' Figure 13: Design sequence - Search faculty (UC-02)
+actor Visitor
+participant ":Router" as R
+participant ":DirectoryController" as DC
+participant ":Validator" as V
+participant ":FacultyRepository" as FR
+database ":MySQL" as DB
+participant ":View\nfaculty_list" as VW
+Visitor -> R : GET index.php?r=directory/faculty&name=..&department_id=..
+activate R
+R -> DC : faculty()
+activate DC
+DC -> V : clean(name), maxLength(name,100), id(filters)
+V --> DC : sanitized criteria
+DC -> FR : search(filters)
+activate FR
+FR -> DB : SELECT ... JOIN ... WHERE name LIKE ? AND ... (prepared)
+DB --> FR : rows
+FR --> DC : faculty list
+deactivate FR
+DC -> VW : render(list, filters, errors)
+activate VW
+alt list is empty
+  VW --> Visitor : "no results" message
+else
+  VW --> Visitor : result list with profile links
+end
+deactivate VW
+deactivate DC
+deactivate R
+@enduml

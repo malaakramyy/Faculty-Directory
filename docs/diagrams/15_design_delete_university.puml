@@ -1,0 +1,44 @@
+@startuml
+skinparam dpi 150
+skinparam maxMessageSize 140
+skinparam ParticipantPadding 10
+skinparam shadowing false
+skinparam monochrome false
+skinparam sequenceMessageAlign center
+skinparam participant {
+  BackgroundColor #E8ECFA
+  BorderColor #3B4F9A
+}
+' Figure 15: Design sequence - Delete university blocked by dependents (UC-12)
+actor Administrator
+participant ":Router" as R
+participant ":UniversityController" as UC
+participant ":UniversityRepository" as UR
+database ":MySQL" as DB
+Administrator -> R : POST index.php?r=university/delete&id=5
+activate R
+R -> UC : delete()
+activate UC
+UC -> UC : requireAdmin()
+UC -> UR : find(id)
+activate UR
+UR -> DB : SELECT ... WHERE university_id = ?
+DB --> UR : row
+deactivate UR
+UC -> UR : hasDependents(id)
+activate UR
+UR -> DB : SELECT COUNT(*) FROM departments WHERE university_id = ?
+DB --> UR : count
+deactivate UR
+alt count greater than 0
+  UC --> Administrator : redirect with error flash (nothing deleted)
+else count is 0
+  UC -> UR : delete(id)
+  activate UR
+  UR -> DB : DELETE FROM universities WHERE university_id = ?
+  deactivate UR
+  UC --> Administrator : redirect with success flash
+end
+deactivate UC
+deactivate R
+@enduml

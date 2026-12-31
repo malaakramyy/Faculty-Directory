@@ -1,0 +1,25 @@
+@startuml
+skinparam dpi 150
+skinparam shadowing false
+skinparam monochrome false
+skinparam sequenceMessageAlign center
+skinparam participant {
+  BackgroundColor #E8ECFA
+  BorderColor #3B4F9A
+}
+' Figure 9: SSD - Add faculty member and save associations (UC-09, UC-15)
+actor Administrator
+participant ":Faculty Directory System" as S
+Administrator -> S : addFaculty(departmentId, firstName, lastName, title,\nemail, phone, office, biography)
+activate S
+alt invalid data / duplicate email / unknown department
+  S --> Administrator : error message(s)
+else valid
+  S --> Administrator : success message + associations page
+end
+deactivate S
+Administrator -> S : saveAssociations(facultyId, courseIds, expertiseIds, interestIds)
+activate S
+S --> Administrator : success message (or error, nothing changed)
+deactivate S
+@enduml

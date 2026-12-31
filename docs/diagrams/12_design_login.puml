@@ -1,0 +1,43 @@
+@startuml
+skinparam dpi 150
+skinparam maxMessageSize 140
+skinparam ParticipantPadding 10
+skinparam shadowing false
+skinparam monochrome false
+skinparam sequenceMessageAlign center
+skinparam participant {
+  BackgroundColor #E8ECFA
+  BorderColor #3B4F9A
+}
+' Figure 12: Design sequence - Admin login (UC-07)
+actor Administrator
+participant ":Router" as R
+participant ":AuthController" as AC
+participant ":Auth" as A
+participant ":AdminRepository" as AR
+database ":MySQL" as DB
+Administrator -> R : POST index.php?r=auth/login
+activate R
+R -> AC : login()
+activate AC
+AC -> AC : Validator.clean(username)
+AC -> A : login(username, password)
+activate A
+A -> AR : findByUsername(username)
+activate AR
+AR -> DB : SELECT ... WHERE username = ? (prepared)
+DB --> AR : admin row or none
+AR --> A : admin / null
+deactivate AR
+alt password_verify(password, bcrypt hash) is true
+  A -> A : session_regenerate_id(true), store admin_id
+  A --> AC : true
+  AC --> Administrator : redirect dashboard/index (success flash)
+else invalid
+  A --> AC : false
+  AC --> Administrator : redirect auth/login (generic error flash)
+end
+deactivate A
+deactivate AC
+deactivate R
+@enduml

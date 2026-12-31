@@ -1,0 +1,33 @@
+@startuml
+skinparam dpi 150
+skinparam shadowing false
+skinparam monochrome false
+skinparam sequenceMessageAlign center
+skinparam participant {
+  BackgroundColor #E8ECFA
+  BorderColor #3B4F9A
+}
+' Figure 11: SSD - Delete university (integrity rule) and add catalog entry (UC-12, UC-14)
+actor Administrator
+participant ":Faculty Directory System" as S
+Administrator -> S : deleteUniversity(universityId)
+activate S
+S --> Administrator : confirmation page
+deactivate S
+Administrator -> S : confirmDelete(universityId)
+activate S
+alt university still has departments
+  S --> Administrator : error "cannot be deleted" (nothing deleted)
+else no departments
+  S --> Administrator : success message
+end
+deactivate S
+Administrator -> S : addCatalogEntry(type, name)
+activate S
+alt empty or duplicate name
+  S --> Administrator : error message
+else valid
+  S --> Administrator : success message
+end
+deactivate S
+@enduml

@@ -1,0 +1,42 @@
+@startuml
+skinparam dpi 150
+skinparam shadowing false
+' Object diagram (seed data snapshot)
+skinparam ObjectBackgroundColor #E8ECFA
+skinparam ObjectBorderColor #3B4F9A
+object "ecu : University" as ecu {
+  universityId = 1
+  name = Egyptian Chinese University
+  city = Cairo
+}
+object "csDept : Department" as cs {
+  departmentId = 1
+  name = Computer Science
+}
+object "sara : FacultyMember" as sara {
+  facultyId = 1
+  firstName = Sara
+  lastName = Hazem
+  academicTitle = Associate Professor
+  email = sara.hazem@ecu.test
+}
+object "se : Course" as se {
+  courseId = 1
+  courseCode = CSC3201
+  courseName = Software Engineering
+}
+object "seExp : ExpertiseArea" as ex {
+  id = 1
+  name = Software Engineering
+}
+object "tm : ProfessionalInterest" as tm {
+  id = 1
+  name = Teaching Methods
+}
+ecu -- cs : contains
+cs -- sara : employs
+cs -- se : offers
+sara -- se : teaches
+sara -- ex : has expertise in
+sara -- tm : is interested in
+@enduml

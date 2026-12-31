@@ -18,8 +18,8 @@ INSERT INTO departments (university_id, name) VALUES
 (3, 'Mathematics');
 
 INSERT INTO faculty_members (department_id, first_name, last_name, academic_title, email, phone, office, biography) VALUES
-(1, 'Heba',    'Hamdy',   'Associate Professor', 'heba.hamdy@ecu.test',   '+20 100 000 0001', 'B-201', 'Teaches software engineering and requirements analysis.'),
-(1, 'Mariam',  'Nasr',    'Teaching Assistant',  'mariam.nasr@ecu.test',  '+20 100 000 0002', 'B-105', 'Assists in software engineering and databases labs.'),
+(1, 'Sara',    'Hazem',   'Associate Professor', 'sara.hazem@ecu.test',   '+20 100 000 0001', 'B-201', 'Teaches software engineering and requirements analysis.'),
+(1, 'Yasmin',  'Amer',    'Teaching Assistant',  'yasmin.amer@ecu.test',  '+20 100 000 0002', 'B-105', 'Assists in software engineering and databases labs.'),
 (2, 'Samir',   'Fouad',   'Professor',           'samir.fouad@ecu.test',  '+20 100 000 0004', 'C-310', 'Researches information systems and data management.'),
 (3, 'Laila',   'Mansour', 'Professor',           'laila.mansour@cu.test', '+20 100 000 0005', 'A-12',  'Works on machine learning and data mining.'),
 (3, 'Karim',   'Adel',    'Lecturer',            'karim.adel@cu.test',    '+20 100 000 0006', 'A-14',  'Teaches algorithms and web development.'),

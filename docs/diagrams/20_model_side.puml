@@ -1,0 +1,68 @@
+@startuml
+skinparam dpi 150
+left to right direction
+skinparam shadowing false
+' Figure 20: Model side - repositories extend BaseRepository; Database is a Singleton
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #FFF1DC
+skinparam ClassBorderColor #B8860B
+class Database <<Singleton>> {
+  -instance: Database
+  -connection: PDO
+  -__construct()
+  +getInstance(): Database
+  +getConnection(): PDO
+}
+abstract class BaseRepository {
+  #db: PDO
+  #fetchAll(sql, params): array
+  #fetchOne(sql, params): array
+  #fetchValue(sql, params)
+  #run(sql, params): int
+}
+class FacultyRepository {
+  +search(filters): array
+  +find(id): array
+  +getCourses/getExpertise/getInterests(id)
+  +create(d) / update(id, d) / delete(id)
+  +emailExists(email, ignoreId): boolean
+  +saveAssociations(...): transaction
+  +count(): int
+}
+class UniversityRepository {
+  +all() / find(id) / create(d)
+  +update(id, d) / delete(id)
+  +hasDependents(id): boolean
+  +count(): int
+}
+class DepartmentRepository {
+  +all() / byUniversity(id) / find(id)
+  +create(d) / update(id, d) / delete(id)
+  +hasDependents(id): boolean
+}
+class CourseRepository {
+  +all() / byDepartment(id) / find(id)
+  +create(d) / update(id, d) / delete(id)
+  +codeExists(dep, code, ignoreId)
+  +hasDependents(id): boolean
+}
+class CatalogRepository {
+  -table, -idColumn, -linkTable
+  +all() / find(id) / create(name)
+  +rename(id, name) / delete(id)
+  +nameExists(name, ignoreId)
+  +hasDependents(id): boolean
+}
+class AdminRepository {
+  +findByUsername(username): array
+}
+BaseRepository <|-- FacultyRepository
+BaseRepository <|-- UniversityRepository
+BaseRepository <|-- DepartmentRepository
+BaseRepository <|-- CourseRepository
+BaseRepository <|-- CatalogRepository
+BaseRepository <|-- AdminRepository
+BaseRepository ..> Database : getInstance().getConnection()
+class "MySQL\nfaculty_directory" as DB <<database>>
+Database --> DB : PDO (prepared statements)
+@enduml

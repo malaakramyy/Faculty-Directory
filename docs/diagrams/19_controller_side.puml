@@ -1,0 +1,91 @@
+@startuml
+skinparam dpi 150
+left to right direction
+skinparam shadowing false
+' Figure 19: Controller side - 8 controllers extend abstract Controller
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #E8ECFA
+skinparam ClassBorderColor #3B4F9A
+class Router {
+  +dispatch(): void
+  -notFound(): void
+}
+abstract class Controller {
+  #render(view, data): void
+  #redirect(route, params): void
+  #isPost(): boolean
+  #flash(type, message): void
+  #requireAdmin(): void
+  #notFound(what): void
+}
+class Auth {
+  +login(user, pass): boolean
+  +logout(): void
+  +check(): boolean
+  +name(): String
+}
+class Validator {
+  +clean(v): String
+  +required(v): boolean
+  +maxLength(v, n): boolean
+  +email(v): boolean
+  +phone(v): boolean
+  +id(v): int
+}
+class AuthController {
+  +login(): void
+  +logout(): void
+}
+class DashboardController {
+  +index(): void
+}
+class DirectoryController {
+  +home()
+  +departments()
+  +department()
+  +faculty()
+  +profile()
+}
+class FacultyController {
+  +index()
+  +create()
+  +edit()
+  +delete()
+  +associations()
+}
+class UniversityController {
+  +index()
+  +create()
+  +edit()
+  +delete()
+}
+class DepartmentController {
+  +index()
+  +create()
+  +edit()
+  +delete()
+}
+class CourseController {
+  +index()
+  +create()
+  +edit()
+  +delete()
+}
+class CatalogController {
+  +index()
+  +create()
+  +edit()
+  +delete()
+}
+Router ..> Controller : creates, calls action
+Controller ..> Auth : requireAdmin()
+Controller ..> Validator : uses
+Controller <|-- AuthController
+Controller <|-- DashboardController
+Controller <|-- DirectoryController
+Controller <|-- FacultyController
+Controller <|-- UniversityController
+Controller <|-- DepartmentController
+Controller <|-- CourseController
+Controller <|-- CatalogController
+@enduml

@@ -1,0 +1,7 @@
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+# local configuration with real passwords (keep config.php with the XAMPP defaults only)
+*.log

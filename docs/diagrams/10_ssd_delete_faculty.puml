@@ -1,0 +1,28 @@
+@startuml
+skinparam dpi 150
+skinparam shadowing false
+skinparam monochrome false
+skinparam sequenceMessageAlign center
+skinparam participant {
+  BackgroundColor #E8ECFA
+  BorderColor #3B4F9A
+}
+' Figure 10: SSD - Delete faculty member with confirmation (UC-11)
+actor Administrator
+participant ":Faculty Directory System" as S
+Administrator -> S : deleteFaculty(facultyId)
+activate S
+S --> Administrator : confirmation page
+deactivate S
+alt administrator confirms
+  Administrator -> S : confirmDelete(facultyId)
+  activate S
+  S --> Administrator : success message + faculty list
+  deactivate S
+else administrator cancels
+  Administrator -> S : cancel()
+  activate S
+  S --> Administrator : faculty list unchanged
+  deactivate S
+end
+@enduml

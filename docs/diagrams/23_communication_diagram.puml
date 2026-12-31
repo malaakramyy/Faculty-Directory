@@ -1,0 +1,20 @@
+@startuml
+skinparam dpi 150
+skinparam shadowing false
+' Communication diagram: Add Faculty (UC-09)
+actor Administrator
+rectangle ":Router" as R
+rectangle ":FacultyController" as FC
+rectangle ":Validator" as V
+rectangle ":FacultyRepository" as FR
+rectangle ":DepartmentRepository" as DR
+rectangle ":MySQL" as DB
+Administrator --> R : 1: POST faculty/create
+R --> FC : 2: create()
+FC --> V : 3: clean() / required() / email() / phone()
+FC --> FR : 4: emailExists(email)\n6: create(data)
+FC --> DR : 5: find(departmentId)
+FR --> DB : 7: INSERT (prepared)
+DR --> DB : 5.1: SELECT
+FC ..> Administrator : 8: redirect + success message
+@enduml

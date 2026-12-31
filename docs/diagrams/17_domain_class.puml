@@ -1,0 +1,102 @@
+@startuml
+skinparam dpi 150
+skinparam shadowing false
+' Figure 17: Domain class diagram
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #E8ECFA
+skinparam ClassBorderColor #3B4F9A
+interface Validatable {
+  +validate(): boolean
+}
+class University {
+  -universityId: int
+  -name: String
+  -city: String
+  -website: String
+  +getAll(): List<University>
+  +getDepartments(): List<Department>
+  +hasDependents(): boolean
+  +update(fields): void
+  +delete(): void
+}
+class Department {
+  -departmentId: int
+  -name: String
+  +getFaculty(): List<FacultyMember>
+  +getCourses(): List<Course>
+  +hasDependents(): boolean
+  +update(fields): void
+  +delete(): void
+}
+class FacultyMember {
+  -facultyId: int
+  -firstName: String
+  -lastName: String
+  -academicTitle: String
+  -email: String
+  -phone: String
+  -office: String
+  -biography: String
+  +getFullName(): String
+  +validate(): boolean
+  +update(fields): void
+  +assignCourse(c: Course): void
+  +assignExpertise(e: ExpertiseArea): void
+  +assignInterest(i: ProfessionalInterest): void
+  +delete(): void
+}
+class Course {
+  -courseId: int
+  -courseCode: String
+  -courseName: String
+  +hasDependents(): boolean
+  +update(fields): void
+  +delete(): void
+}
+abstract class CatalogEntry {
+  -id: int
+  -name: String
+  +rename(name: String): void
+  +hasDependents(): boolean
+  +delete(): void
+}
+class ExpertiseArea
+class ProfessionalInterest
+class Admin {
+  -adminId: int
+  -username: String
+  -passwordHash: String
+  -email: String
+  +login(user, pass): boolean
+  +logout(): void
+  +addFaculty(f): boolean
+  +updateFaculty(f): boolean
+  +deleteFaculty(f): boolean
+  +manageUniversity(u): boolean
+  +manageDepartment(d): boolean
+  +manageCourse(c): boolean
+  +manageCatalog(e): boolean
+  +manageAssociations(f): boolean
+}
+class SearchCriteria {
+  -name: String
+  -universityId: int
+  -departmentId: int
+  -courseId: int
+  -expertiseId: int
+  +validate(): boolean
+  +search(): List<FacultyMember>
+}
+University "1" *-- "0..*" Department : contains
+Department "1" *-- "0..*" FacultyMember : employs
+Department "1" *-- "0..*" Course : offers
+FacultyMember "0..*" -- "0..*" Course : teaches
+FacultyMember "0..*" -- "0..*" ExpertiseArea : has expertise in
+FacultyMember "0..*" -- "0..*" ProfessionalInterest : is interested in
+ExpertiseArea --|> CatalogEntry
+ProfessionalInterest --|> CatalogEntry
+Admin ..> FacultyMember : manages
+SearchCriteria ..> FacultyMember : finds
+FacultyMember ..|> Validatable
+SearchCriteria ..|> Validatable
+@enduml

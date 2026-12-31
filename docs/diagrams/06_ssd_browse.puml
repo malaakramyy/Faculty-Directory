@@ -1,0 +1,25 @@
+@startuml
+skinparam dpi 150
+skinparam shadowing false
+skinparam monochrome false
+skinparam sequenceMessageAlign center
+skinparam participant {
+  BackgroundColor #E8ECFA
+  BorderColor #3B4F9A
+}
+' Figure 6: SSD - Browse universities, departments and faculty (UC-01, UC-03)
+actor Visitor
+participant ":Faculty Directory System" as S
+Visitor -> S : openHomepage()
+activate S
+S --> Visitor : list of universities (or empty message)
+deactivate S
+Visitor -> S : selectUniversity(universityId)
+activate S
+S --> Visitor : departments of the university (or empty message)
+deactivate S
+Visitor -> S : selectDepartment(departmentId)
+activate S
+S --> Visitor : faculty members and courses of the department
+deactivate S
+@enduml

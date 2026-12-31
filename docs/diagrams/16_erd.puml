@@ -1,0 +1,79 @@
+@startuml
+skinparam dpi 150
+skinparam shadowing false
+' Figure 16: ERD of the faculty_directory database
+hide circle
+skinparam linetype ortho
+skinparam ClassBackgroundColor #E8ECFA
+skinparam ClassBorderColor #3B4F9A
+entity universities {
+  * university_id : INT <<PK>>
+  --
+  * name : VARCHAR(150)
+  city : VARCHAR(100)
+  website : VARCHAR(255)
+}
+entity departments {
+  * department_id : INT <<PK>>
+  --
+  * university_id : INT <<FK>>
+  * name : VARCHAR(150)
+}
+entity faculty_members {
+  * faculty_id : INT <<PK>>
+  --
+  * department_id : INT <<FK>>
+  * first_name : VARCHAR(100)
+  * last_name : VARCHAR(100)
+  academic_title : VARCHAR(100)
+  * email : VARCHAR(255) <<UK>>
+  phone : VARCHAR(30)
+  office : VARCHAR(100)
+  biography : TEXT
+}
+entity courses {
+  * course_id : INT <<PK>>
+  --
+  * department_id : INT <<FK>>
+  * course_code : VARCHAR(30)
+  * course_name : VARCHAR(150)
+}
+entity expertise_areas {
+  * expertise_id : INT <<PK>>
+  --
+  * name : VARCHAR(150) <<UK>>
+}
+entity professional_interests {
+  * interest_id : INT <<PK>>
+  --
+  * name : VARCHAR(150) <<UK>>
+}
+entity faculty_course {
+  * faculty_id : INT <<PK,FK>>
+  * course_id : INT <<PK,FK>>
+}
+entity faculty_expertise {
+  * faculty_id : INT <<PK,FK>>
+  * expertise_id : INT <<PK,FK>>
+}
+entity faculty_interest {
+  * faculty_id : INT <<PK,FK>>
+  * interest_id : INT <<PK,FK>>
+}
+entity admins {
+  * admin_id : INT <<PK>>
+  --
+  * username : VARCHAR(100) <<UK>>
+  * password_hash : VARCHAR(255)
+  * email : VARCHAR(255)
+}
+universities ||--o{ departments : contains (RESTRICT)
+departments ||--o{ faculty_members : employs (RESTRICT)
+departments ||--o{ courses : offers (RESTRICT)
+faculty_members ||--o{ faculty_course : teaches (CASCADE)
+courses ||--o{ faculty_course : taught in (RESTRICT)
+faculty_members ||--o{ faculty_expertise : has (CASCADE)
+expertise_areas ||--o{ faculty_expertise : describes (RESTRICT)
+faculty_members ||--o{ faculty_interest : has (CASCADE)
+professional_interests ||--o{ faculty_interest : describes (RESTRICT)
+@enduml

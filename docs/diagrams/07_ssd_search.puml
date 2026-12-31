@@ -1,0 +1,31 @@
+@startuml
+skinparam dpi 150
+skinparam shadowing false
+skinparam monochrome false
+skinparam sequenceMessageAlign center
+skinparam participant {
+  BackgroundColor #E8ECFA
+  BorderColor #3B4F9A
+}
+' Figure 7: SSD - Search / filter faculty and view a profile (UC-02, UC-04, UC-05)
+actor Visitor
+participant ":Faculty Directory System" as S
+Visitor -> S : searchFaculty(name, universityId, departmentId, courseId, expertiseId)
+activate S
+alt criteria invalid
+  S --> Visitor : validation message
+else no match
+  S --> Visitor : no-results message
+else matches found
+  S --> Visitor : list of matching faculty
+end
+deactivate S
+Visitor -> S : viewProfile(facultyId)
+activate S
+alt profile exists
+  S --> Visitor : profile (contact, courses, expertise, interests)
+else not found
+  S --> Visitor : not-found message
+end
+deactivate S
+@enduml

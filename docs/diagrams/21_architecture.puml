@@ -1,0 +1,35 @@
+@startuml
+skinparam dpi 150
+skinparam shadowing false
+' Figure 21: Layered MVC architecture of the Faculty Directory
+skinparam RectangleBackgroundColor #F5F6FA
+skinparam RectangleBorderColor #3B4F9A
+rectangle "Browser (Visitor / Administrator)" as B
+rectangle "Application layer - Controller" {
+  rectangle "Front Controller:\npublic/index.php" as FC
+  rectangle "Router\n(r=controller/action)" as R
+  rectangle "Controllers (8): Auth, Dashboard, Directory,\nFaculty, University, Department, Course, Catalog" as C
+}
+rectangle "Presentation layer - View" as V
+rectangle "Core services" {
+  rectangle "Auth (session)" as A
+  rectangle "Validator" as VA
+  rectangle "helpers: e(), url()" as H
+}
+rectangle "Data layer - Model" {
+  rectangle "Repositories (Repository pattern,\nprepared statements)" as RP
+  rectangle "Database (Singleton PDO connection)" as D
+}
+database "MySQL: faculty_directory" as DB
+B --> FC : HTTP request
+FC --> R
+R --> C
+C --> RP
+C --> V : render()
+C --> A
+C --> VA
+V --> H
+RP --> D
+D --> DB
+V --> B : HTML response
+@enduml

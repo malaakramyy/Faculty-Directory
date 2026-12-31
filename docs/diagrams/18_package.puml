@@ -1,0 +1,22 @@
+@startuml
+skinparam dpi 150
+skinparam shadowing false
+skinparam rectangle {
+  RoundCorner 0
+}
+' Figure 18: Package diagram - Core, Controller, View and Model packages and their <<use>> dependencies
+rectangle ":Browser (Visitor / Administrator)" as B #FFFFFF
+rectangle "public/index.php\n(Front Controller)" as FC #DCE6FA
+rectangle "**Core**\n--\nRouter\nAuth (session)\nValidator\nhelpers e(), url()" as Core #EAD9F5
+rectangle "**Controller**\n--\nController (abstract)\nAuthController\nDashboardController\nDirectoryController\nFacultyController\nUniversityController\nDepartmentController\nCourseController\nCatalogController" as Ctl #DDF0DD
+rectangle "**View**\n--\nlayout\ndirectory\nauth, admin\nuniversity, department\nfaculty, course, catalog" as View #D9ECFA
+rectangle "**Model**\n--\nBaseRepository + 6 repositories\nDatabase (Singleton PDO)" as Model #FFF0D9
+database "MySQL\nfaculty_directory" as DB #FFFFFF
+B -down-> FC : HTTP request
+FC -down-> Ctl : <<use>>
+FC -left-> Core : <<use>>
+Ctl -left-> Core : <<use>>
+Ctl -right-> View : <<use>>
+Ctl -down-> Model : <<use>>
+Model -down-> DB : PDO
+@enduml
